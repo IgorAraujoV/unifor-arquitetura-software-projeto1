@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockup - Sistema de Biblioteca</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #f3f4f6; }
+    .tab-active { background: #2563eb; color: white; }
+    .tab-inactive { background: #e5e7eb; color: #374151; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white shadow">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+        <h1 class="text-xl font-bold text-gray-800">BiblioTech</h1>
+      </div>
+      <span class="text-sm text-gray-500">Sistema de Gerenciamento de Biblioteca</span>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <div class="max-w-6xl mx-auto px-6 mt-6">
+    <p class="text-sm text-gray-500 mb-3">Clique nas abas para ver cada tela:</p>
+    <div class="flex gap-2 mb-6">
+      <button onclick="showScreen('listagem')" id="tab-listagem" class="px-4 py-2 rounded-lg text-sm font-medium tab-active">
+        Listagem de Livros
+      </button>
+      <button onclick="showScreen('cadastro')" id="tab-cadastro" class="px-4 py-2 rounded-lg text-sm font-medium tab-inactive">
+        Cadastro
+      </button>
+      <button onclick="showScreen('edicao')" id="tab-edicao" class="px-4 py-2 rounded-lg text-sm font-medium tab-inactive">
+        Edicao
+      </button>
+      <button onclick="showScreen('exclusao')" id="tab-exclusao" class="px-4 py-2 rounded-lg text-sm font-medium tab-inactive">
+        Exclusao
+      </button>
+    </div>
+
+    <!-- TELA 1: LISTAGEM -->
+    <div id="screen-listagem" class="screen active">
+      <div class="bg-white rounded-xl shadow p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold text-gray-800">Livros Cadastrados</h2>
+          <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+            Novo Livro
+          </button>
+        </div>
+
+        <!-- Busca -->
+        <div class="flex gap-3 mb-6">
+          <div class="flex-1 relative">
+            <svg class="w-5 h-5 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" placeholder="Buscar livros..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value="Dom Casmurro">
+          </div>
+          <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-600">
+            <option>Buscar por Titulo</option>
+            <option>Buscar por Autor</option>
+            <option>Buscar por Genero</option>
+          </select>
+          <button class="bg-gray-100 border border-gray-300 px-4 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-200">Buscar</button>
+        </div>
+
+        <!-- Tabela -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-gray-200 text-left text-gray-500 uppercase text-xs">
+                <th class="pb-3 font-medium">Titulo</th>
+                <th class="pb-3 font-medium">Autor</th>
+                <th class="pb-3 font-medium">ISBN</th>
+                <th class="pb-3 font-medium">Editora</th>
+                <th class="pb-3 font-medium">Ano</th>
+                <th class="pb-3 font-medium">Genero</th>
+                <th class="pb-3 font-medium">Qtd</th>
+                <th class="pb-3 font-medium text-right">Acoes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-100 hover:bg-gray-50">
+                <td class="py-3 font-medium text-gray-800">Dom Casmurro</td>
+                <td class="py-3 text-gray-600">Machado de Assis</td>
+                <td class="py-3 text-gray-500 font-mono text-xs">978-85-359-0277-1</td>
+                <td class="py-3 text-gray-600">Cia das Letras</td>
+                <td class="py-3 text-gray-600">1899</td>
+                <td class="py-3"><span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full text-xs">Romance</span></td>
+                <td class="py-3 text-gray-600">5</td>
+                <td class="py-3 text-right">
+                  <button class="text-blue-600 hover:text-blue-800 mr-3 text-xs font-medium">Editar</button>
+                  <button class="text-red-600 hover:text-red-800 text-xs font-medium">Excluir</button>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-100 hover:bg-gray-50">
+                <td class="py-3 font-medium text-gray-800">O Cortico</td>
+                <td class="py-3 text-gray-600">Aluisio Azevedo</td>
+                <td class="py-3 text-gray-500 font-mono text-xs">978-85-208-0460-3</td>
+                <td class="py-3 text-gray-600">Martin Claret</td>
+                <td class="py-3 text-gray-600">1890</td>
+                <td class="py-3"><span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-xs">Naturalismo</span></td>
+                <td class="py-3 text-gray-600">3</td>
+                <td class="py-3 text-right">
+                  <button class="text-blue-600 hover:text-blue-800 mr-3 text-xs font-medium">Editar</button>
+                  <button class="text-red-600 hover:text-red-800 text-xs font-medium">Excluir</button>
+                </td>
+              </tr>
+              <tr class="border-b border-gray-100 hover:bg-gray-50">
+                <td class="py-3 font-medium text-gray-800">Grande Sertao: Veredas</td>
+                <td class="py-3 text-gray-600">Guimaraes Rosa</td>
+                <td class="py-3 text-gray-500 font-mono text-xs">978-85-209-2841-8</td>
+                <td class="py-3 text-gray-600">Nova Fronteira</td>
+                <td class="py-3 text-gray-600">1956</td>
+                <td class="py-3"><span class="bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full text-xs">Regionalismo</span></td>
+                <td class="py-3 text-gray-600">2</td>
+                <td class="py-3 text-right">
+                  <button class="text-blue-600 hover:text-blue-800 mr-3 text-xs font-medium">Editar</button>
+                  <button class="text-red-600 hover:text-red-800 text-xs font-medium">Excluir</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="py-3 font-medium text-gray-800">Memorias Postumas de Bras Cubas</td>
+                <td class="py-3 text-gray-600">Machado de Assis</td>
+                <td class="py-3 text-gray-500 font-mono text-xs">978-85-359-0478-2</td>
+                <td class="py-3 text-gray-600">Penguin</td>
+                <td class="py-3 text-gray-600">1881</td>
+                <td class="py-3"><span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full text-xs">Romance</span></td>
+                <td class="py-3 text-gray-600">4</td>
+                <td class="py-3 text-right">
+                  <button class="text-blue-600 hover:text-blue-800 mr-3 text-xs font-medium">Editar</button>
+                  <button class="text-red-600 hover:text-red-800 text-xs font-medium">Excluir</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-4 text-sm text-gray-500">Exibindo 4 livros</div>
+      </div>
+    </div>
+
+    <!-- TELA 2: CADASTRO -->
+    <div id="screen-cadastro" class="screen">
+      <div class="bg-white rounded-xl shadow p-6 max-w-2xl">
+        <div class="flex items-center gap-3 mb-6">
+          <button class="text-gray-400 hover:text-gray-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <h2 class="text-2xl font-bold text-gray-800">Novo Livro</h2>
+        </div>
+
+        <form class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Titulo *</label>
+            <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Ex: Dom Casmurro">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Autor *</label>
+            <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Ex: Machado de Assis">
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">ISBN *</label>
+              <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="978-85-359-0277-1">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Editora *</label>
+              <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Ex: Cia das Letras">
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Ano de Publicacao *</label>
+              <input type="number" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="1899">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Genero *</label>
+              <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Ex: Romance">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Quantidade *</label>
+              <input type="number" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="5" value="1">
+            </div>
+          </div>
+          <div class="flex gap-3 pt-4">
+            <button type="button" class="bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">Salvar</button>
+            <button type="button" class="bg-gray-100 text-gray-700 border border-gray-300 px-6 py-2 rounded-lg text-sm font-medium hover:bg-gray-200">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TELA 3: EDICAO -->
+    <div id="screen-edicao" class="screen">
+      <div class="bg-white rounded-xl shadow p-6 max-w-2xl">
+        <div class="flex items-center gap-3 mb-6">
+          <button class="text-gray-400 hover:text-gray-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <h2 class="text-2xl font-bold text-gray-800">Editar Livro</h2>
+        </div>
+
+        <form class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Titulo *</label>
+            <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value="Dom Casmurro">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Autor *</label>
+            <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value="Machado de Assis">
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">ISBN *</label>
+              <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value="978-85-359-0277-1">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Editora *</label>
+              <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value="Cia das Letras">
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Ano de Publicacao *</label>
+              <input type="number" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value="1899">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Genero *</label>
+              <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value="Romance">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Quantidade *</label>
+              <input type="number" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value="5">
+            </div>
+          </div>
+          <div class="flex gap-3 pt-4">
+            <button type="button" class="bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">Atualizar</button>
+            <button type="button" class="bg-gray-100 text-gray-700 border border-gray-300 px-6 py-2 rounded-lg text-sm font-medium hover:bg-gray-200">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TELA 4: EXCLUSAO (modal sobre listagem) -->
+    <div id="screen-exclusao" class="screen">
+      <div class="bg-white rounded-xl shadow p-6 relative">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold text-gray-800">Livros Cadastrados</h2>
+          <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+            Novo Livro
+          </button>
+        </div>
+
+        <div class="opacity-40 pointer-events-none">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-gray-200 text-left text-gray-500 uppercase text-xs">
+                <th class="pb-3 font-medium">Titulo</th>
+                <th class="pb-3 font-medium">Autor</th>
+                <th class="pb-3 font-medium">Genero</th>
+                <th class="pb-3 font-medium text-right">Acoes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-100">
+                <td class="py-3 font-medium text-gray-800">Dom Casmurro</td>
+                <td class="py-3 text-gray-600">Machado de Assis</td>
+                <td class="py-3"><span class="bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full text-xs">Romance</span></td>
+                <td class="py-3 text-right">
+                  <button class="text-blue-600 mr-3 text-xs font-medium">Editar</button>
+                  <button class="text-red-600 text-xs font-medium">Excluir</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Modal de confirmacao -->
+        <div class="absolute inset-0 bg-black/30 rounded-xl flex items-center justify-center">
+          <div class="bg-white rounded-xl shadow-xl p-6 max-w-sm w-full mx-4">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="bg-red-100 p-2 rounded-full">
+                <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4.5c-.77-.833-2.694-.833-3.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-gray-800">Confirmar Exclusao</h3>
+            </div>
+            <p class="text-sm text-gray-600 mb-6">Tem certeza que deseja excluir o livro <strong>"Dom Casmurro"</strong>? Esta acao nao pode ser desfeita.</p>
+            <div class="flex gap-3 justify-end">
+              <button class="bg-gray-100 text-gray-700 border border-gray-300 px-4 py-2 rounded-lg text-sm font-medium">Cancelar</button>
+              <button class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium">Excluir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 py-8 text-center text-xs text-gray-400">
+    Mockup — Sistema de Gerenciamento de Biblioteca (BiblioTech)
+  </div>
+
+  <script>
+    function showScreen(name) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('[id^="tab-"]').forEach(t => { t.className = t.className.replace('tab-active', 'tab-inactive'); });
+      document.getElementById('screen-' + name).classList.add('active');
+      document.getElementById('tab-' + name).className = document.getElementById('tab-' + name).className.replace('tab-inactive', 'tab-active');
+    }
+  </script>
+</body>
+</html>

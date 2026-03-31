@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BiblioTech - Sistema de Gerenciamento de Biblioteca
 
-## Getting Started
+Sistema web para gerenciamento do acervo de uma biblioteca.
+Projeto da disciplina de Projeto e Arquitetura de Sistemas - Unifor 2026.1.
 
-First, run the development server:
+## Como Rodar
 
+1. Instalar dependencias:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Criar o banco de dados:
+```bash
+npx prisma migrate dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Iniciar o servidor:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Acessar http://localhost:3000
 
-## Learn More
+## Tecnologias
 
-To learn more about Next.js, take a look at the following resources:
+- Next.js 14 (TypeScript)
+- React
+- Tailwind CSS
+- Prisma + SQLite
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estrutura do Projeto
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/                  # Paginas e API Routes (Next.js App Router)
+  services/             # Camada de servico (BookService)
+  repositories/         # Camada de acesso a dados (BookRepository)
+  strategies/           # Padrao Strategy para buscas
+  lib/                  # Utilitarios (Prisma Singleton)
+  types/                # Interfaces TypeScript
+```
 
-## Deploy on Vercel
+## Padroes de Projeto Utilizados
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### GRASP
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Information Expert** (`src/repositories/BookRepository.ts`): concentra todo o acesso a dados de livros. E o modulo que possui a informacao necessaria para realizar operacoes no banco de dados.
+
+- **Controller** (`src/services/BookService.ts`): coordena as operacoes do sistema, recebendo requisicoes das rotas HTTP e delegando ao repositorio. Separa a interface da logica de negocio.
+
+### GoF
+
+- **Strategy** (`src/strategies/`): define uma familia de algoritmos de busca (por titulo, autor e genero) intercambiaveis. Cada estrategia implementa a interface `SearchStrategy`, permitindo trocar o algoritmo de busca em tempo de execucao.
+
+- **Singleton** (`src/lib/prisma.ts`): garante uma unica instancia do PrismaClient compartilhada em toda a aplicacao, evitando multiplas conexoes ao banco de dados.
+
+## Funcionalidades
+
+- Listagem de livros com busca filtrada (titulo, autor, genero)
+- Cadastro de novos livros
+- Edicao de livros existentes
+- Exclusao com confirmacao
